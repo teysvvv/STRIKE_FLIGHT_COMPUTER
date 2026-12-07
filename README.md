@@ -66,7 +66,6 @@ Built with **VS Code + PlatformIO + Arduino IDE** (Arduino framework, C++).
 - **One class per sensor**, each with a `.h` / `.cpp` pair: `HighG` (ADXL375), `LowG` (BNO055, 9 axes as separate floats) and `Barometer` (BME280, with `getPressure()`, `getTemperature()` and `getAltitude()`).
 - **`init()` returns an error** if a sensor is not connected, and `main.cpp` checks the result.
 - **`Wire.begin()` is called in `main.cpp`**, with the shared I2C pins defined in `config.h`.
-- **`sensors.h`** exposes the sensor objects to `main.cpp` and leaves room for a future control (deployment) module.
 - **`DataLogger`** is kept separate from the sensor code. `main.cpp` fills a `LogRecord` struct each loop and passes it to `logData()`, so the logger does not include any sensor headers.
 
 ## Data Logging
