@@ -1,6 +1,8 @@
 # STRIKE Flight Computer
 
 Flight computer for a rocket, built for our lab. It runs the flight as a **state machine**: it reads the onboard sensors, moves through each flight phase.
+- **STRIKE_Flight_Computer** is the main file for all the src
+- **STRIKE_Flight_Computer - Copy** include `SIM_MODE` replaces the real sensors with fake data so the flight code can be tested without hardware.
 
 ---
 
@@ -94,8 +96,5 @@ Built with **VS Code + PlatformIO + Arduino IDE** (Arduino framework, C++).
    pio device monitor
    ```
 
-## Simulation Mode (/STRIKE_Flight_Computer_Copy)
-
-`SIM_MODE` replaces the real sensors with fake data so the flight code can be tested without hardware.
 
 
