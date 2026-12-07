@@ -1,8 +1,6 @@
 # STRIKE Flight Computer
 
-Flight computer for a rocket, built for our lab. It runs the flight as a **state machine**: it reads the onboard sensors, moves through each flight phase, and detects **apogee** (velocity ≈ 0) to trigger parachute deployment.
-
-> **Status:** work in progress. Sensor reading and SD logging work on hardware. LoRa, GPS, the state machine and deployment control are not finished yet (see [Status](#status)).
+Flight computer for a rocket, built for our lab. It runs the flight as a **state machine**: it reads the onboard sensors, moves through each flight phase.
 
 ---
 
