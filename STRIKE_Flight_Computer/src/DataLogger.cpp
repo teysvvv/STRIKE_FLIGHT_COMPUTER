@@ -40,7 +40,9 @@ void DataLogger::writeHeader() {
                      "LowG_ax,LowG_ay,LowG_az,"
                      "LowG_gx,LowG_gy,LowG_gz,"
                      "LowG_mx,LowG_my,LowG_mz,"
-                     "Pressure,Temperature,Altitude");
+                     "Pressure,Temperature,Altitude"
+                     "GPS_Lat,GPS_Lon,GPS_Alt,GPS_Sats,GPS_HDOP,"
+                     "GPS_PosX,GPS_PosY,GPS_PosZ,GPS_Bearing,GPS_MaxZ,GPS_GroundDistance,GPS_Timestamp");
 }
 
 void DataLogger::flush() {
