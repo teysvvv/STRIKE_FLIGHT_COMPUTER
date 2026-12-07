@@ -1,9 +1,12 @@
 #include <Arduino.h>
 #include <Wire.h>
 #include <SPI.h>
-#include "sensors.h"
 #include "config.h"
 #include "DataLogger.h"
+#include "sensors/barometer.h"
+#include "sensors/HighG.h"
+#include "sensors/LowG.h"
+#include "sensors/GPS.h"
 
 DataLogger logger;
 bool loggerOk = false;    // did the SD card initialize and open a file?
@@ -12,6 +15,7 @@ unsigned long lastFlush = 0;  // timestamp of the last log
 bool highOk = false;      // did the ADXL375 start?
 bool lowOk = false;       // did the BNO055 start?
 bool baroOk = false;      // did the BME280 start and calibrate?
+bool gpsOk = false;       // did the GPS start?
 
 void setup() {
   Serial.begin(115200);
@@ -50,6 +54,12 @@ void setup() {
   } else {
     Serial.println("Data logger not ready: could not open file");
   }
+    //gps initialize
+  #ifdef USE_GPS
+  gps.begin(GPS_SERIAL, GPS_BAUD);
+  gpsOk = true;
+  Serial.println("GPS ready");
+  #endif
 }
 
 void loop() {
@@ -79,6 +89,25 @@ void loop() {
     } else {
       Serial.println("baro read failed");
     }
+  //gps
+  if (gpsOk) {
+  gps.update();
+  if (gps.hasValidFix()) {
+    Serial.printf("GPS     lat=%.6f lon=%.6f alt=%.1f m  sats=%d  HDOP=%.1f\n",
+                  gps.getLat(), gps.getLon(), gps.getAlt(),
+                  gps.getNumSats(), gps.getHDOP());
+
+    if (gps.hasHome()) {
+      Serial.printf("        pos=%+.1f,%+.1f,%+.1f m  maxZ=%.1f m  ground=%.1f m  brg=%.1f deg\n",
+                    gps.getPosX(), gps.getPosY(), gps.getPosZ(), gps.getMaxZ(),
+                    gps.getGroundDistance(), gps.getBearing());
+    }
+
+    String ts = gps.getCambodiaTimestamp();            // one call, one String
+    Serial.printf("        Cambodia time: %s\n", ts.c_str());
+  } else {
+    Serial.println("GPS     no valid fix");
+  }
   delay(100);
   }
   //data logger
@@ -112,6 +141,29 @@ void loop() {
     } else {
       rec.pressure = rec.temperature = rec.altitude = NAN;
     }
+    bool fix  = gpsOk && gps.hasValidFix();
+    bool home = fix && gps.hasHome();
+
+    rec.gps_lat  = fix ? gps.getLat() : NAN;
+    rec.gps_lon  = fix ? gps.getLon() : NAN;
+    rec.gps_alt  = fix ? gps.getAlt() : NAN;
+    rec.gps_sats = fix ? gps.getNumSats() : 0;
+    rec.gps_hdop = fix ? gps.getHDOP() : NAN;
+
+    rec.gps_pos_x           = home ? gps.getPosX()           : NAN;
+    rec.gps_pos_y           = home ? gps.getPosY()           : NAN;
+    rec.gps_pos_z           = home ? gps.getPosZ()           : NAN;
+    rec.gps_bearing         = home ? gps.getBearing()        : NAN;
+    rec.gps_max_z           = home ? gps.getMaxZ()           : NAN;
+    rec.gps_ground_distance = home ? gps.getGroundDistance() : NAN;
+
+    if (fix) {
+      String ts = gps.getCambodiaTimestamp();
+      strncpy(rec.gps_timestamp, ts.c_str(), sizeof(rec.gps_timestamp) - 1);
+      rec.gps_timestamp[sizeof(rec.gps_timestamp) - 1] = '\0';
+    } else {
+      rec.gps_timestamp[0] = '\0';
+    }
     if (logger.logData(rec) != DataLoggerError::NO_ERROR) {
       Serial.println("SD write failed");
     }
@@ -120,4 +172,5 @@ void loop() {
       lastFlush = millis();
     }
   }
+}
 }
