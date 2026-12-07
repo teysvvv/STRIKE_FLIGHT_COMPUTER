@@ -18,6 +18,8 @@ struct LogRecord {
     float lowG_gx, lowG_gy, lowG_gz;
     float lowG_mx, lowG_my, lowG_mz;
     float pressure, temperature, altitude;
+    float gps_lat, gps_lon, gps_alt, gps_sats, gps_hdop, gps_pos_x, gps_pos_y, gps_pos_z, gps_bearing, gps_max_z, gps_ground_distance;
+    char gps_timestamp[20];
 };
 
 class DataLogger {
