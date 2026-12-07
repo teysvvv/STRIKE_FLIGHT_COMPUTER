@@ -99,24 +99,4 @@ Built with **VS Code + PlatformIO + Arduino IDE** (Arduino framework, C++).
 
 `SIM_MODE` replaces the real sensors with fake data so the flight code can be tested without hardware.
 
-## Status
-
-| Part | Status |
-|---|---|
-| ADXL375 (high-g) | Working on hardware |
-| BNO055 (9-axis) | Working on hardware |
-| BME280 (barometer) | Working on hardware |
-| SD card logging | Working on hardware |
-| LoRa (SX1278) | In development |
-| GPS | In development |
-| State machine | In progress |
-| Apogee detection and parachute deployment | Not done |
-
-## Roadmap
-
-- [ ] Finish and integrate the LoRa module
-- [ ] Implement the flight state machine
-- [ ] Evaluate sensor accuracy (sample mean and standard deviation against a known reference)
-- [ ] Design the PCBs (onboard board and ground-test board) in KiCad
-- [ ] Build a sensor and rocket simulation tool to test the flight code under realistic conditions
 
